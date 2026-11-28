@@ -18,7 +18,7 @@ export function Section({ align = 'center', wide = false, children }: SectionPro
   return (
     <section
       data-ground="plain"
-      className={`mx-auto px-4 py-12 lg:py-16 [[data-ground=plain]+&]:pt-0 ${wide ? 'max-w-6xl' : 'max-w-3xl'} ${
+      className={`mx-auto px-4 md:px-8 py-12 lg:py-16 [[data-ground=plain]+&]:pt-0 ${wide ? 'max-w-6xl' : 'max-w-3xl'} ${
         align === 'center' ? 'sm:text-center' : ''
       } ${proseChildren}`}
     >

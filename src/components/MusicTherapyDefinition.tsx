@@ -10,8 +10,9 @@ export function MusicTherapyDefinition() {
   return (
     <Band>
       <SectionHeading>What Is Music Therapy?</SectionHeading>
-      <figure>
-        <blockquote className="mt-4 space-y-4 font-body text-lg italic leading-relaxed">
+      {/* A three-paragraph quotation reads left-aligned, set off by a rule, even where the heading is centred. */}
+      <figure className="mx-auto mt-6 max-w-2xl border-l-4 border-secondary-400 pl-5 text-left sm:pl-8">
+        <blockquote className="space-y-4 font-body text-lg italic leading-relaxed">
           <p>
             &ldquo;Music therapy is a professional discipline that uses music-based experiences, such as
             listening, singing, playing instruments or improvisation, to promote health, well-being, capacity
@@ -27,7 +28,7 @@ export function MusicTherapyDefinition() {
             guided by ethical responsibility and informed by social, cultural and political context.&rdquo;
           </p>
         </blockquote>
-        <figcaption className="mt-2 font-body text-sm not-italic text-neutral-600">
+        <figcaption className="mt-4 font-body text-sm not-italic text-neutral-600">
           &mdash; World Federation of Music Therapy (2026)
         </figcaption>
       </figure>

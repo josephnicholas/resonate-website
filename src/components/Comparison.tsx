@@ -13,7 +13,7 @@ type ComparisonItem = { title: string; description: string }
 /** A tinted band setting two offerings side by side. Its heading is "A vs. B", from the item titles. */
 export function Comparison({ items, children }: ComparisonProps) {
   return (
-    <section className="bg-secondary-100 px-4 py-12 lg:py-16">
+    <section className="bg-secondary-100 px-4 md:px-8 py-12 lg:py-16">
       <div className="mx-auto max-w-4xl">
         <SectionHeading>
           {items[0].title} vs. {items[1].title}

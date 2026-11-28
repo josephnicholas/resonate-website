@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { contact, TAGLINE } from '../site/contact'
 import { routesInGroup, SITE_NAME } from '../site/routes'
+import { EmailAddress } from './EmailAddress'
 
 // Two lists rather than one grid: a two-column grid fills row by row, so reading
 // down a column mixed the Service pages in among the rest.
@@ -15,7 +16,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-primary-900 px-6 py-12 font-body text-sm text-white">
+    <footer className="bg-primary-900 px-4 py-12 md:px-8 font-body text-sm text-white">
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_2fr_1.4fr]">
         <div className="sm:col-span-2 lg:col-span-1">
           <p className="font-heading text-lg font-semibold">{SITE_NAME}</p>
@@ -66,8 +67,8 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={contact.email.href} className={`${linkClassName} break-all`}>
-                {contact.email.display}
+              <a href={contact.email.href} className={linkClassName}>
+                <EmailAddress address={contact.email.display} />
               </a>
             </li>
             <li className="flex gap-6">

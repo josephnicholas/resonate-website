@@ -1,4 +1,4 @@
-import { within } from '@testing-library/react'
+import { fireEvent, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderRoute } from './render-route'
 
@@ -30,20 +30,30 @@ describe('/ route', () => {
     expect(page.getByRole('heading', { name: 'What Families Say', level: 2 })).toBeInTheDocument()
   })
 
-  it('shows the families’ own words, each credited', async () => {
+  it('shows one family’s words at a time, credited, and steps through them all', async () => {
     const page = await renderRoute('/')
 
-    const section = page.getByRole('heading', { name: 'What Families Say' }).closest('section')!
-    const quotes = within(section).getAllByRole('figure')
-    expect(quotes).toHaveLength(4)
-    expect(quotes[0]).toHaveTextContent(/enroll my son, who is on the autism spectrum/)
-    expect(quotes[0]).toHaveTextContent(/Tessa Joy Tanedo/)
-    expect(quotes[1]).toHaveTextContent(/Fin and Sig Caliso/)
-    expect(quotes[2]).toHaveTextContent(/Rhea Alo/)
-    expect(quotes[3]).toHaveTextContent(/Mommy Susan Abing/)
-    for (const quote of quotes) {
-      expect(quote).not.toHaveTextContent(/To confirm/)
+    const carousel = page.getByRole('region', { name: 'Family testimonials' })
+    const shown = () => within(carousel).getAllByRole('figure')
+    expect(shown()).toHaveLength(1)
+    expect(shown()[0]).toHaveTextContent(/enroll my son, who is on the autism spectrum/)
+    expect(shown()[0]).toHaveTextContent(/Tessa Joy Tanedo/)
+
+    const next = within(carousel).getByRole('button', { name: 'Next review' })
+    for (const family of [/Fin and Sig Caliso/, /Rhea Alo/, /Mommy Susan Abing/, /Tessa Joy Tanedo/]) {
+      fireEvent.click(next)
+      expect(shown()).toHaveLength(1)
+      expect(shown()[0]).toHaveTextContent(family)
+      expect(shown()[0]).not.toHaveTextContent(/To confirm/)
     }
+
+    fireEvent.click(within(carousel).getByRole('button', { name: 'Previous review' }))
+    expect(shown()[0]).toHaveTextContent(/Mommy Susan Abing/)
+
+    const third = within(carousel).getByRole('button', { name: 'Show review 3 of 4' })
+    fireEvent.click(third)
+    expect(shown()[0]).toHaveTextContent(/Rhea Alo/)
+    expect(third).toHaveAttribute('aria-current', 'true')
   })
 
   it('shows the film still in the hero and puts no photo behind any section', async () => {

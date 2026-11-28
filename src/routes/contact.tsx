@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ButtonLink, ButtonRow } from '../components/ButtonLink'
+import { EmailAddress } from '../components/EmailAddress'
 import { PageIntro } from '../components/PageIntro'
 import { detailTerm, textLink } from '../components/prose'
 import { SectionHeading } from '../components/SectionHeading'
@@ -44,7 +45,7 @@ function ContactPage() {
           <div>
             <dt className={detailTerm}>Phone</dt>
             <dd>
-              <a href={contact.phone.href} className={textLink}>
+              <a href={contact.phone.href} className={`${textLink} inline-block py-1`}>
                 {contact.phone.display}
               </a>
             </dd>
@@ -52,8 +53,8 @@ function ContactPage() {
           <div>
             <dt className={detailTerm}>Email</dt>
             <dd>
-              <a href={contact.email.href} className={`${textLink} break-all`}>
-                {contact.email.display}
+              <a href={contact.email.href} className={`${textLink} inline-block py-1`}>
+                <EmailAddress address={contact.email.display} />
               </a>
             </dd>
           </div>

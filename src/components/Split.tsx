@@ -16,7 +16,7 @@ type SplitProps = {
  */
 export function Split({ media, mediaRight = false, children }: SplitProps) {
   return (
-    <section data-ground="plain" className="mx-auto max-w-6xl px-4 py-12 lg:py-16 [[data-ground=plain]+&]:pt-0">
+    <section data-ground="plain" className="mx-auto max-w-6xl px-4 md:px-8 py-12 lg:py-16 [[data-ground=plain]+&]:pt-0">
       <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className={mediaRight ? 'lg:order-last' : ''}>{media}</div>
         <div className={proseChildren}>{children}</div>
@@ -25,5 +25,8 @@ export function Split({ media, mediaRight = false, children }: SplitProps) {
   )
 }
 
-/** Shared frame for a photo in a `Split`, so every picture gets the same shape and corner. */
-export const splitImageClassName = 'aspect-[4/3] w-full rounded-2xl object-cover shadow-md'
+/**
+ * Shared frame for a photo in a `Split`, so every picture gets the same shape and corner.
+ * Stacked on a tablet (`md` to `lg`) it is 16:9, so it doesn't fill the screen before the copy.
+ */
+export const splitImageClassName = 'aspect-[4/3] md:max-lg:aspect-video w-full rounded-2xl object-cover shadow-md'

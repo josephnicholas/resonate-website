@@ -19,7 +19,7 @@ type PageIntroProps = {
  */
 export function PageIntro({ title, draft = false, children }: PageIntroProps) {
   return (
-    <section className="relative overflow-hidden bg-primary-900 px-4 py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-primary-900 px-4 md:px-8 py-12 sm:py-16">
       {/* Kept clear of the copy: tucked into the top corner on phones, off the right edge from `lg`. */}
       <ResonanceRings className="absolute top-0 right-0 h-72 w-72 translate-x-1/2 -translate-y-1/2 lg:top-1/2 lg:h-[36rem] lg:w-[36rem] lg:translate-x-1/3" />
 

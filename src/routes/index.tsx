@@ -29,9 +29,9 @@ function HomePage() {
         The hero: a still from the studio's film, uncovered, inside the logo's
         own mark (concentric rings, for resonance), which ripple out once on load.
       */}
-      <section className="relative overflow-hidden bg-primary-900 px-4 py-14 sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-primary-900 px-4 md:px-8 py-14 sm:py-20 lg:py-24">
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
-          <div className="relative mx-auto aspect-square w-60 sm:w-72 lg:order-last lg:w-[26rem]">
+          <div className="relative mx-auto aspect-square w-60 sm:w-72 lg:order-last lg:w-80 xl:w-[26rem]">
             <ResonanceRings
               animated
               className="absolute top-1/2 left-1/2 h-[230%] w-[230%] -translate-x-1/2 -translate-y-1/2"
@@ -44,18 +44,18 @@ function HomePage() {
             />
           </div>
 
-          <div className="relative max-w-xl">
-            <h1 className="font-heading text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
+          <div className="relative max-w-xl sm:mx-auto sm:text-center lg:mx-0 lg:text-left">
+            <h1 className="font-heading text-4xl font-bold leading-[1.08] text-white sm:text-5xl xl:text-6xl">
               {siteRoute('/').heading}
             </h1>
             <p className="mt-6 font-heading text-xl font-medium text-secondary-200 sm:text-2xl">{TAGLINE}</p>
-            <ButtonRow align="left">
+            <ButtonRow align="hero">
               <ButtonLink to="/contact">Get in touch</ButtonLink>
               <ButtonLink href="#our-story" variant="onDark">
                 Watch our story (2 min)
               </ButtonLink>
             </ButtonRow>
-            <p className="mt-10 max-w-md font-body text-base leading-relaxed text-primary-100">
+            <p className="mt-10 max-w-md font-body sm:mx-auto lg:mx-0 text-base leading-relaxed text-primary-100">
               We&rsquo;re in Dumaguete City, and we&rsquo;re the only music therapy studio in the Visayas.
             </p>
           </div>
@@ -109,7 +109,7 @@ function HomePage() {
       <Split
         media={
           <ImagePlaceholder
-            className="aspect-[4/3] rounded-2xl"
+            className="aspect-[4/3] md:max-lg:aspect-video rounded-2xl"
             description="Portrait of the studio’s two music therapists (awaiting their agreement to be pictured)"
           />
         }
