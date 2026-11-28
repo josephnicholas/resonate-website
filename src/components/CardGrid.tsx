@@ -9,11 +9,11 @@ type CardGridProps = {
 
 /**
  * A grid of `Card`s: one column on phones, two from `sm`, optionally four from `xl`.
- * In a two-column grid, an odd last card spans the row rather than leaving a hole beside it.
+ * A last card alone on its row spans the row rather than leaving a hole beside it.
  */
 export function CardGrid({ columns = 2, children }: CardGridProps) {
   return (
-    <ul className={`mt-8 grid gap-6 text-left sm:grid-cols-2 ${columns === 4 ? 'xl:grid-cols-4' : 'sm:[&>li:last-child:nth-child(odd)]:col-span-2'}`}>
+    <ul className={`mt-8 grid gap-6 text-left sm:grid-cols-2 ${columns === 4 ? 'sm:max-xl:[&>li:last-child:nth-child(odd)]:col-span-2 xl:grid-cols-4 xl:[&>li:last-child:nth-child(4n+1)]:col-span-4' : 'sm:[&>li:last-child:nth-child(odd)]:col-span-2'}`}>
       {children}
     </ul>
   )

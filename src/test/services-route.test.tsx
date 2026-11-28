@@ -17,6 +17,7 @@ describe('/services route', () => {
     const adaptiveLink = page.getByRole('link', { name: 'Adaptive Music Lessons' })
     expect(adaptiveLink).toHaveAttribute('href', '/services/adaptive-music-lessons')
 
+    expect(page.getByText('Regular Music Lessons')).toBeInTheDocument()
     expect(page.getByText('Company Team Building Activities')).toBeInTheDocument()
     expect(
       page.queryByRole('link', { name: 'Company Team Building Activities' }),

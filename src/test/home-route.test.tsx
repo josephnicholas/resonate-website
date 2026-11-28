@@ -10,11 +10,12 @@ describe('/ route', () => {
       page.getByRole('heading', { name: 'Music Therapy and Child Enrichment Services' }),
     ).toBeInTheDocument()
     expect(page.getByRole('heading', { name: 'What Is Music Therapy?' })).toBeInTheDocument()
-    expect(page.getByText(/American Music Therapy Association/)).toBeInTheDocument()
+    expect(page.getByText(/World Federation of Music Therapy/)).toBeInTheDocument()
     expect(page.getByRole('heading', { name: 'Our Services' })).toBeInTheDocument()
     expect(page.getByRole('link', { name: 'Individual Therapy' })).toBeInTheDocument()
     expect(page.getByRole('link', { name: 'Group Therapy' })).toBeInTheDocument()
     expect(page.getByRole('link', { name: 'Adaptive Music Lessons' })).toBeInTheDocument()
+    expect(page.getByText('Regular Music Lessons')).toBeInTheDocument()
     expect(page.getByText('Company Team Building Activities')).toBeInTheDocument()
     expect(page.getByAltText('Tempo Tune')).toBeInTheDocument()
     expect(page.getByLabelText(/introduction film/)).toBeInTheDocument()
@@ -29,14 +30,19 @@ describe('/ route', () => {
     expect(page.getByRole('heading', { name: 'What Families Say', level: 2 })).toBeInTheDocument()
   })
 
-  it('shows marked placeholders, not invented quotes, while no testimonial has been supplied', async () => {
+  it('shows the families’ own words, each credited', async () => {
     const page = await renderRoute('/')
 
     const section = page.getByRole('heading', { name: 'What Families Say' }).closest('section')!
     const quotes = within(section).getAllByRole('figure')
-    expect(quotes).toHaveLength(3)
+    expect(quotes).toHaveLength(4)
+    expect(quotes[0]).toHaveTextContent(/enroll my son, who is on the autism spectrum/)
+    expect(quotes[0]).toHaveTextContent(/Tessa Joy Tanedo/)
+    expect(quotes[1]).toHaveTextContent(/Fin and Sig Caliso/)
+    expect(quotes[2]).toHaveTextContent(/Rhea Alo/)
+    expect(quotes[3]).toHaveTextContent(/Mommy Susan Abing/)
     for (const quote of quotes) {
-      expect(quote).toHaveTextContent(/To confirm: a family’s own words/)
+      expect(quote).not.toHaveTextContent(/To confirm/)
     }
   })
 

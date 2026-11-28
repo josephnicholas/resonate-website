@@ -1,7 +1,7 @@
 /**
  * Tempo Tunes, as CONTEXT.md defines it: the studio's music enrichment
  * program for babies, toddlers, and preschoolers. Enrichment, not clinical
- * therapy, and not one of the four Services.
+ * therapy, and not one of the Services.
  *
  * The one place its name, page, and one-line summary live; the route registry
  * takes its nav label and heading from here. The owner has not yet confirmed
@@ -14,7 +14,8 @@
 export const tempoTune = {
   name: 'Tempo Tune',
   path: '/tempo-tune',
-  summary: 'A 10-day program that offers music enrichment classes to babies, toddlers, and preschoolers.',
+  summary:
+    'A 10-day music enrichment program for children aged 0–6, focusing on singing, dancing, playing instruments, and games.',
   points: [
     'Learning and experiencing music boosts the brain and can positively impact a child’s development.',
     'Classes are filled with fun, entertaining activities that are also beneficial to the child.',

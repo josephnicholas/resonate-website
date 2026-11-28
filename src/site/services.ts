@@ -1,5 +1,5 @@
 /**
- * The Services catalogue: the studio's four Services, as CONTEXT.md defines
+ * The Services catalogue: the studio's five Services, as CONTEXT.md defines
  * them. The one place a Service's name, one-line description, and page live.
  *
  * `path` is `undefined` for a Service with no page of its own.
@@ -23,6 +23,11 @@ export const services = [
     name: 'Adaptive Music Lessons',
     description: "Voice, piano, and guitar lessons adapted to an individual's abilities and needs.",
     path: '/services/adaptive-music-lessons',
+  },
+  {
+    name: 'Regular Music Lessons',
+    description: 'Music lessons for neurotypical children, teens, adults, and older adults.',
+    path: undefined,
   },
   {
     name: 'Company Team Building Activities',

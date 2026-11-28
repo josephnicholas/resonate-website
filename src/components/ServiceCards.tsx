@@ -2,7 +2,7 @@ import { services } from '../site/services'
 import { Card, CardGrid } from './CardGrid'
 
 /**
- * The studio's four Services as a card grid, straight from the Services
+ * The studio's Services as a card grid, straight from the Services
  * catalogue. A Service with a page of its own gets a linked title.
  * Needs a wide container to go four-across.
  */

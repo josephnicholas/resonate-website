@@ -42,15 +42,15 @@ House patterns worth copying: page grounds are `bg-neutral-50`, not white; conte
 ## Where the truth lives
 
 - `styles.css` and its `@import` closure (`fonts/fonts.css`, `_ds_bundle.css`) — the real tokens, `@font-face` rules, and every available class. Read `_ds_bundle.css` when unsure whether a utility exists.
-- `components/<group>/<Name>/<Name>.prompt.md` — per-component usage, props, behaviour and composition notes. Read this before using a component; each one documents constraints you cannot guess (e.g. `ImagePlaceholder` collapses without a sizing `className`, `AmtaDefinition`'s quotation must not be reworded).
+- `components/<group>/<Name>/<Name>.prompt.md` — per-component usage, props, behaviour and composition notes. Read this before using a component; each one documents constraints you cannot guess (e.g. `ImagePlaceholder` collapses without a sizing `className`, `MusicTherapyDefinition`'s quotation must not be reworded).
 - `components/<group>/<Name>/<Name>.d.ts` — the prop contract. Only `ImagePlaceholder` takes props; the other four take none.
 
-Groups: **layout** (`Nav`, `Footer`), **media** (`ImagePlaceholder`), **content** (`AmtaDefinition`, `DraftNotice`).
+Groups: **layout** (`Nav`, `Footer`), **media** (`ImagePlaceholder`), **content** (`MusicTherapyDefinition`, `DraftNotice`).
 
 ## An idiomatic page
 
 ```jsx
-const { PreviewRouterProvider, Nav, Footer, AmtaDefinition, ImagePlaceholder } = window.ResonateDS;
+const { PreviewRouterProvider, Nav, Footer, MusicTherapyDefinition, ImagePlaceholder } = window.ResonateDS;
 
 <PreviewRouterProvider>
   <Nav />
@@ -68,7 +68,7 @@ const { PreviewRouterProvider, Nav, Footer, AmtaDefinition, ImagePlaceholder } =
       </div>
     </section>
 
-    <AmtaDefinition />
+    <MusicTherapyDefinition />
   </main>
   <Footer />
 </PreviewRouterProvider>

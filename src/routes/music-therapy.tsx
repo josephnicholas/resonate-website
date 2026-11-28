@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AmtaDefinition } from '../components/AmtaDefinition'
+import { MusicTherapyDefinition } from '../components/MusicTherapyDefinition'
 import { ClosingCta } from '../components/ClosingCta'
 import { TherapyVsLessons } from '../components/Comparison'
 import { ImagePlaceholder } from '../components/ImagePlaceholder'
@@ -29,7 +29,7 @@ function MusicTherapyPage() {
         goes into more depth on what that means than the short overview on the home page.
       </PageIntro>
 
-      <AmtaDefinition />
+      <MusicTherapyDefinition />
 
       <Split
         mediaRight

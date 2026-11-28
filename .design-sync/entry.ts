@@ -8,7 +8,7 @@
 // Adding a component to `src/components/` does NOT sync it automatically — add
 // it here and to `componentSrcMap` in .design-sync/config.json.
 
-export { AmtaDefinition } from '../src/components/AmtaDefinition'
+export { MusicTherapyDefinition } from '../src/components/MusicTherapyDefinition'
 export { DraftNotice } from '../src/components/DraftNotice'
 export { Footer } from '../src/components/Footer'
 export { ImagePlaceholder } from '../src/components/ImagePlaceholder'

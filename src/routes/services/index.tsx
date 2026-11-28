@@ -15,9 +15,9 @@ function ServicesPage() {
   return (
     <main>
       <PageIntro title={siteRoute('/services').heading} draft>
-        Resonate Music Therapy Studio offers four services: two formats of music therapy &mdash;
-        Individual Therapy and Group Therapy &mdash; plus Adaptive Music Lessons and Company Team Building
-        Activities. Explore each below to find the right fit.
+        Resonate Music Therapy Studio offers five services: two formats of music therapy &mdash;
+        Individual Therapy and Group Therapy &mdash; plus Adaptive Music Lessons, Regular Music Lessons, and
+        Company Team Building Activities. Explore each below to find the right fit.
       </PageIntro>
 
       <Section align="left" wide>

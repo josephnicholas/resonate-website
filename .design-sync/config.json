@@ -13,21 +13,21 @@
   "extraEntries": ["./.design-sync/preview-provider.tsx"],
   "provider": { "component": "PreviewRouterProvider" },
   "componentSrcMap": {
-    "AmtaDefinition": "src/components/AmtaDefinition.tsx",
+    "MusicTherapyDefinition": "src/components/MusicTherapyDefinition.tsx",
     "DraftNotice": "src/components/DraftNotice.tsx",
     "Footer": "src/components/Footer.tsx",
     "ImagePlaceholder": "src/components/ImagePlaceholder.tsx",
     "Nav": "src/components/Nav.tsx"
   },
   "overrides": {
-    "AmtaDefinition": { "cardMode": "column" },
+    "MusicTherapyDefinition": { "cardMode": "column" },
     "DraftNotice": { "cardMode": "column" },
     "Footer": { "cardMode": "column" },
     "ImagePlaceholder": { "cardMode": "column" },
     "Nav": { "cardMode": "column" }
   },
   "dtsPropsFor": {
-    "AmtaDefinition": "",
+    "MusicTherapyDefinition": "",
     "DraftNotice": "",
     "Footer": "",
     "ImagePlaceholder": "  /** Visible caption and accessible label — the alt text the real photo will carry. */\n  description: string;\n  /** Appended to the built-in classes; this is how the box gets its dimensions. */\n  className?: string;",

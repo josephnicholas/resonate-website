@@ -8,7 +8,7 @@ describe('/music-therapy route', () => {
     expect(page.getByRole('heading', { name: 'Music Therapy', level: 1 })).toBeInTheDocument()
     expect(page.getByRole('note')).toBeInTheDocument()
     expect(page.getByRole('heading', { name: 'What Is Music Therapy?' })).toBeInTheDocument()
-    expect(page.getByText(/American Music Therapy Association/)).toBeInTheDocument()
+    expect(page.getByText(/World Federation of Music Therapy/)).toBeInTheDocument()
     expect(page.getByRole('heading', { name: 'What to Expect in a Session' })).toBeInTheDocument()
     expect(
       page.getByRole('heading', { name: 'Music Therapy vs. Adaptive Music Lessons' }),

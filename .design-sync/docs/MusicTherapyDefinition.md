@@ -2,7 +2,7 @@
 category: Content
 ---
 
-AmtaDefinition — the full-width "What is Music Therapy" band: the American Music Therapy Association's definition, quoted and attributed. Takes no props.
+MusicTherapyDefinition — the full-width "What is Music Therapy" band: the World Federation of Music Therapy's definition (2026), quoted and attributed. Takes no props.
 
 ## Usage
 
@@ -11,14 +11,14 @@ Drop it between page sections; it brings its own heading, quotation, attribution
 ```jsx
 <main>
   <section>{/* page intro */}</section>
-  <AmtaDefinition />
+  <MusicTherapyDefinition />
   {/* … */}
 </main>
 ```
 
 ## Behaviour
 
-The content is fixed — the AMTA definition is a quotation that must not be paraphrased or trimmed. If a page needs different wording, write that section directly rather than adapting this component.
+The content is fixed — the WFMT definition is a quotation that must not be paraphrased or trimmed. If a page needs different wording, write that section directly rather than adapting this component.
 
 ## Composition notes
 

@@ -27,10 +27,10 @@ function FaqPage() {
         <QuestionList>
           <Question question="What is music therapy?">
             <p>
-              The American Music Therapy Association defines it as &ldquo;a clinical and evidence-based
-              application of music interventions to accomplish individualized goals within the therapeutic
-              relationship by a credentialed professional who has completed an approved music therapy
-              program.&rdquo; Read more on our{' '}
+              The World Federation of Music Therapy defines it as &ldquo;a professional discipline that uses
+              music-based experiences, such as listening, singing, playing instruments or improvisation, to
+              promote health, well-being, capacity and development at a personal and social level.&rdquo; Read
+              more on our{' '}
               <Link to="/music-therapy" className={textLink}>
                 Music Therapy page
               </Link>

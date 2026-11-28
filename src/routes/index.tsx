@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Band } from '../components/Band'
-import { AmtaDefinition } from '../components/AmtaDefinition'
+import { MusicTherapyDefinition } from '../components/MusicTherapyDefinition'
 import { ButtonLink, ButtonRow } from '../components/ButtonLink'
 import { ClosingCta } from '../components/ClosingCta'
 import { ImagePlaceholder } from '../components/ImagePlaceholder'
@@ -76,7 +76,7 @@ function HomePage() {
         </div>
       </Section>
 
-      <AmtaDefinition />
+      <MusicTherapyDefinition />
 
       <Section wide>
         <SectionHeading>Our Services</SectionHeading>

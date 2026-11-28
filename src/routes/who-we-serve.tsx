@@ -35,7 +35,7 @@ const needs = [
   {
     title: 'Motor Skills',
     description:
-      'Motor skills are among the non-musical goals music therapy can work toward. Musical skill is never the goal in itself.',
+      'The ability to plan, control, and coordinate body movements, from large movements like walking and reaching (gross motor) to small, precise ones like grasping and finger control (fine motor). Music therapists use music to build, restore, or keep these abilities.',
   },
 ] as const
 
@@ -57,6 +57,11 @@ const people = [
     description:
       'Adaptive Music Lessons teach voice, piano, and guitar in a way adapted to the individual’s abilities and needs. Lessons, not therapy.',
     to: '/services/adaptive-music-lessons',
+  },
+  {
+    title: 'Anyone Who Wants to Learn an Instrument',
+    description:
+      'Regular Music Lessons are for neurotypical children, teens, adults, and older adults who want to learn a musical instrument.',
   },
   {
     title: 'Babies, Toddlers, and Preschoolers',
@@ -91,10 +96,6 @@ function WhoWeServePage() {
 
       <Band>
         <SectionHeading>Conditions We Support</SectionHeading>
-        <p>
-          Our music therapy services are open to individuals and groups of all ages and abilities, and our
-          Group Therapy is designed for neurodivergent children.
-        </p>
         <p>
           <ToConfirm>
             the specific conditions and diagnoses the studio supports, in the wording the therapists prefer,

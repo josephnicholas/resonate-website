@@ -125,7 +125,7 @@ therefore new — investigate it rather than assuming it is pre-existing.
   `entry.ts` and `config.json`. They are the "house patterns worth copying" that
   `conventions.md` still describes as raw utility classes; when they are synced,
   rewrite that paragraph and the "idiomatic page" example to use them.
-  `AmtaDefinition` is now built on `Band` and `SectionHeading` (same output, but
+  `MusicTherapyDefinition` is now built on `Band` and `SectionHeading` (same output, but
   its attribution is a `<figcaption>` inside a `<figure>`, no longer a `<p>`).
   `Section` and `Band` use arbitrary variants (`[&>p]:…`), which the
   pre-compiled `styles.css` only carries if the Tailwind build scans them.

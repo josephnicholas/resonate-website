@@ -26,6 +26,7 @@ describe('/who-we-serve route', () => {
       'href',
       '/tempo-tune',
     )
+    expect(page.getByRole('heading', { name: 'Anyone Who Wants to Learn an Instrument', level: 3 })).toBeInTheDocument()
     expect(page.getByRole('heading', { name: 'Companies', level: 3 })).toBeInTheDocument()
     expect(page.getByRole('link', { name: 'View our services' })).toBeInTheDocument()
   })
