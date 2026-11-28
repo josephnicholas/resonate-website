@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { proseChildren } from './prose'
+import { useReveal } from './useReveal'
 
 type SectionProps = {
   /** Body copy alignment. `center` (and headings) start from `sm`; phones read left-aligned. */
@@ -15,8 +16,10 @@ type SectionProps = {
  * padding, so two neighbours share one gap instead of stacking two.
  */
 export function Section({ align = 'center', wide = false, children }: SectionProps) {
+  const ref = useReveal<HTMLElement>()
   return (
     <section
+      ref={ref}
       data-ground="plain"
       className={`mx-auto px-4 md:px-8 py-12 lg:py-16 [[data-ground=plain]+&]:pt-0 ${wide ? 'max-w-6xl' : 'max-w-3xl'} ${
         align === 'center' ? 'sm:text-center' : ''

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { proseChildren } from './prose'
+import { useReveal } from './useReveal'
 
 type SplitProps = {
   /** The picture: an `<img>`, `ImagePlaceholder`, or `StudioVideo`. */
@@ -15,8 +16,9 @@ type SplitProps = {
  * Direct `<p>` children are styled as body copy.
  */
 export function Split({ media, mediaRight = false, children }: SplitProps) {
+  const ref = useReveal<HTMLElement>()
   return (
-    <section data-ground="plain" className="mx-auto max-w-6xl px-4 md:px-8 py-12 lg:py-16 [[data-ground=plain]+&]:pt-0">
+    <section ref={ref} data-ground="plain" className="mx-auto max-w-6xl px-4 md:px-8 py-12 lg:py-16 [[data-ground=plain]+&]:pt-0">
       <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className={mediaRight ? 'lg:order-last' : ''}>{media}</div>
         <div className={proseChildren}>{children}</div>

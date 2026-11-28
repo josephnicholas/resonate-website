@@ -2,7 +2,7 @@ import { Link, type LinkProps } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 
 const base =
-  'inline-flex items-center justify-center rounded-full text-center font-heading font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'
+  'inline-flex items-center justify-center rounded-full text-center font-heading font-semibold transition-[color,background-color,border-color,scale] active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2'
 
 // Each variant is a contrast-safe pair (see e2e/accessibility.spec.ts):
 // `primary` anywhere, `secondary` on light grounds, `onDark` on navy or photo overlays.

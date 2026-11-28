@@ -79,6 +79,18 @@
     html {
       scroll-behavior: smooth;
     }
+
+    /* Sections fade up once as they first scroll into view (see useReveal.ts). Short and small: no bounce. */
+    [data-reveal] {
+      transition:
+        opacity 500ms ease-out,
+        transform 500ms ease-out;
+    }
+
+    [data-reveal='hidden'] {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
   }
 
   *,

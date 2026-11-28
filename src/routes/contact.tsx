@@ -79,7 +79,7 @@ function ContactPage() {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 font-heading font-semibold text-primary-700 shadow-md transition-colors hover:text-accent-700"
+                className="flex items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 font-heading font-semibold text-primary-700 shadow-md transition-[color,scale] hover:text-accent-700 active:scale-[0.97] motion-reduce:active:scale-100"
               >
                 <img src={socialIcons[link.label]} alt="" className="h-5 w-5" />
                 {link.label}

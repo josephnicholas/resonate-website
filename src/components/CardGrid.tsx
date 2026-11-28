@@ -46,7 +46,7 @@ export function Card({ title, to, children }: CardProps) {
   }
 
   return (
-    <li className="group relative flex flex-col rounded-xl bg-neutral-100 p-6 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-primary-600 has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-neutral-50 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <li className="group relative flex flex-col rounded-xl bg-neutral-100 p-6 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-primary-600 has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-neutral-50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
       <h3 className="font-heading text-lg font-semibold">
         <Link
           to={to}

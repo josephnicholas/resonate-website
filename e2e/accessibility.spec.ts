@@ -2,6 +2,11 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { test, expect } from '@playwright/test'
 import { siteRoutes } from '../src/site/routes.ts'
 
+// Sections below the fold wait at `opacity: 0` to fade in as they scroll into view
+// (useReveal), and axe skips what it can't see. Under reduced motion nothing is
+// hidden, so every section's contrast is checked.
+test.use({ contextOptions: { reducedMotion: 'reduce' } })
+
 for (const { path: route } of siteRoutes) {
   test(`${route} has no WCAG AA color-contrast violations`, async ({ page }) => {
     await page.goto(route)

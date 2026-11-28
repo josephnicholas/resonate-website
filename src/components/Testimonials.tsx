@@ -178,7 +178,7 @@ function ArrowButton({ direction, onClick }: { direction: 'previous' | 'next'; o
       type="button"
       onClick={onClick}
       aria-label={direction === 'previous' ? 'Previous review' : 'Next review'}
-      className="inline-flex size-11 items-center justify-center rounded-full border-2 border-primary-600 text-primary-700 transition-colors hover:bg-primary-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 motion-reduce:transition-none"
+      className="inline-flex size-11 items-center justify-center rounded-full border-2 border-primary-600 text-primary-700 transition-[color,background-color,scale] hover:bg-primary-600 hover:text-white active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 motion-reduce:transition-none"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2">
         <path d={direction === 'previous' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} strokeLinecap="round" strokeLinejoin="round" />
