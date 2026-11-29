@@ -7,9 +7,12 @@ import { siteRoutes } from '../src/site/routes.ts'
 // hidden, so every section's contrast is checked.
 test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
-for (const { path: route } of siteRoutes) {
+for (const { path: route, heading } of siteRoutes) {
   test(`${route} has no WCAG AA color-contrast violations`, async ({ page }) => {
     await page.goto(route)
+    // `goto` resolves on the load event, which can come before the code-split
+    // route mounts; auditing then would scan only the shell.
+    await expect(page.getByRole('heading', { name: heading, exact: true, level: 1 })).toBeVisible()
 
     const results = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze()
 

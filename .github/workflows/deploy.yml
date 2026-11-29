@@ -6,10 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# Read-only by default: the test job runs dependency, build, and test code
+# (including same-repository PR code), so only `deploy` gets Pages/OIDC write.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -57,6 +57,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

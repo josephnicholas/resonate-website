@@ -1,6 +1,6 @@
 import { animated, useSpring } from '@react-spring/web'
-import { Link, useRouterState } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { Link, useRouter, useRouterState } from '@tanstack/react-router'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import logo from '../assets/logo.png'
 import { routesInGroup, SITE_NAME, type SiteRoute } from '../site/routes'
 import { ButtonLink } from './ButtonLink'
@@ -15,8 +15,14 @@ const DESKTOP_QUERY = '(min-width: 80rem)'
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const menuSpring = { tension: 320, friction: 34 }
 const dropdownSpring = { tension: 380, friction: 30 }
-/** The open menu's tallest extent; beyond it, the menu scrolls. */
-const menuCap = () => window.innerHeight * 0.75
+/**
+ * The open menu's tallest extent; beyond it, the menu scrolls. The opening
+ * spring needs a pixel figure; once settled, the menu holds the live
+ * viewport-relative one, so rotating a phone with the menu open re-clamps it.
+ */
+const MENU_CAP_VH = 75
+const menuCap = () => (window.innerHeight * MENU_CAP_VH) / 100
+const settledMenuCap = `${MENU_CAP_VH}dvh`
 
 const primaryLinks = routesInGroup('primary')
 const servicesLinks = routesInGroup('services')
@@ -45,7 +51,7 @@ const inactiveLinkProps = {
   className: inactiveColorClassName,
 }
 
-function NavLink({ item, onNavigate }: { item: SiteRoute; onNavigate: () => void }) {
+function NavLink({ item, onNavigate }: { item: SiteRoute; onNavigate: (to: string) => void }) {
   return (
     <Link
       to={item.path}
@@ -53,7 +59,7 @@ function NavLink({ item, onNavigate }: { item: SiteRoute; onNavigate: () => void
       className={linkClassName}
       activeProps={activeLinkProps}
       inactiveProps={inactiveLinkProps}
-      onClick={onNavigate}
+      onClick={() => onNavigate(item.path)}
     >
       {item.label}
     </Link>
@@ -63,6 +69,8 @@ function NavLink({ item, onNavigate }: { item: SiteRoute; onNavigate: () => void
 export function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const servicesDropdown = useRef<HTMLDetailsElement>(null)
+  const servicesSummary = useRef<HTMLElement>(null)
+  const menuToggle = useRef<HTMLButtonElement>(null)
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const isServicesActive = pathname.startsWith('/services')
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
@@ -70,7 +78,8 @@ export function Nav() {
 
   const navRef = useRef<HTMLElement>(null)
   // `maxHeight` of the phone menu. It springs to the menu's own height, then
-  // settles at the cap so opening Services inside it can grow it naturally.
+  // settles at the cap (see `settledMenuCap`) so opening Services inside it can
+  // grow it naturally.
   const [menu, menuApi] = useSpring(() => ({ maxHeight: 0, config: menuSpring }), [])
   // Scrolling is only allowed once the menu has finished opening, so no
   // scrollbar flickers in while it grows.
@@ -87,9 +96,7 @@ export function Nav() {
         maxHeight: target,
         immediate,
         onRest: (result) => {
-          if (!result.finished) return
-          menuApi.set({ maxHeight: menuCap() })
-          setMenuSettled(true)
+          if (result.finished) setMenuSettled(true)
         },
       })
     } else {
@@ -107,15 +114,28 @@ export function Nav() {
   // The nav lives in the root layout, so it survives navigation: without this,
   // the mobile menu and the Services dropdown would stay open over the new page.
   // The menu shuts instantly here, since the page under it is already changing.
-  const closeMenus = () => {
+  //
+  // Closing hides the link that was just chosen. When that link leads somewhere
+  // new, the root layout hands focus to the page content once it renders; when
+  // it is the current page (`to === pathname`), nothing navigates, so focus goes
+  // back to the control that opened the menu instead of vanishing with it.
+  const closeMenus = (to?: string) => {
+    const returnFocusTo = mobileOpen ? menuToggle.current : servicesDropdown.current?.open ? servicesSummary.current : null
     if (mobileOpen) setMenu(false, { instant: true })
     if (servicesDropdown.current) servicesDropdown.current.open = false
+    if (to === pathname && navRef.current?.contains(document.activeElement)) returnFocusTo?.focus()
   }
+
+  // Back/Forward, and links outside the header, change the route without a
+  // header click; close the menus on those too.
+  const router = useRouter()
+  const onRouteChange = useEffectEvent(() => closeMenus())
+  useEffect(() => router.subscribe('onResolved', () => onRouteChange()), [router])
 
   return (
     <header className="sticky top-0 z-40 bg-primary-100 shadow-sm">
       <div className="flex w-full flex-wrap items-center gap-x-3 px-4 py-3 sm:gap-x-6 md:px-8 xl:gap-x-4 2xl:gap-x-6">
-        <Link to="/" className="mr-auto flex shrink-0 items-center" onClick={closeMenus}>
+        <Link to="/" className="mr-auto flex shrink-0 items-center" onClick={() => closeMenus()}>
           <img src={logo} alt={SITE_NAME} className="h-8 w-auto sm:h-12" />
         </Link>
 
@@ -123,11 +143,12 @@ export function Nav() {
         <div className="flex items-center gap-2 xl:order-last">
           {/* Dropped on the narrowest phones, where it would wrap under the logo; the hero and footer still carry it. */}
           <span className="max-[359px]:hidden">
-            <ButtonLink to="/contact" compact onClick={closeMenus}>
+            <ButtonLink to="/contact" compact onClick={() => closeMenus()}>
               Get in touch
             </ButtonLink>
           </span>
           <button
+            ref={menuToggle}
             type="button"
             className="rounded p-2 text-primary-700 xl:hidden"
             aria-expanded={mobileOpen}
@@ -154,7 +175,7 @@ export function Nav() {
             isDesktop
               ? undefined
               : {
-                  maxHeight: menu.maxHeight,
+                  maxHeight: menuSettled ? settledMenuCap : menu.maxHeight,
                   // Fully shut means out of the tab order and the accessibility tree too.
                   visibility: menu.maxHeight.to((height) => (height === 0 ? 'hidden' : 'visible')),
                   overflowY: menuSettled ? 'auto' : 'hidden',
@@ -171,6 +192,7 @@ export function Nav() {
             <li className="relative">
               <details ref={servicesDropdown} onToggle={onServicesToggle} className="group [&::details-content]:block">
                 <summary
+                  ref={servicesSummary}
                   className={`${linkClassName} cursor-pointer list-none [&::-webkit-details-marker]:hidden ${
                     isServicesActive ? activeColorClassName : inactiveColorClassName
                   }`}

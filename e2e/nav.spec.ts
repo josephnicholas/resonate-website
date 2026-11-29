@@ -87,6 +87,17 @@ test.describe('desktop nav', () => {
     await expect(nav.getByRole('link', { name: 'Group Therapy', exact: true })).toBeHidden()
   })
 
+  test('choosing the current page from the Services dropdown returns focus to its summary', async ({ page }) => {
+    await page.goto('/services/group-therapy')
+    const nav = page.getByRole('navigation', { name: 'Primary' })
+    await nav.getByText('Services', { exact: true }).click()
+    await nav.getByRole('link', { name: 'Group Therapy', exact: true }).focus()
+    await page.keyboard.press('Enter')
+
+    await expect(nav.getByRole('link', { name: 'Group Therapy', exact: true })).toBeHidden()
+    await expect(nav.getByText('Services', { exact: true })).toBeFocused()
+  })
+
   test('Services summary is marked current while on any services route', async ({ page }) => {
     await page.goto('/services/group-therapy')
     const nav = page.getByRole('navigation', { name: 'Primary' })
@@ -118,6 +129,61 @@ test.describe('mobile nav', () => {
     await expect(page).toHaveURL('/about')
     await expect(menu).toBeHidden()
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
+  })
+
+  test('choosing a menu link with the keyboard hands focus to the new page', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('navigation', { name: 'Primary' })
+    await menu.getByRole('link', { name: 'About Us', exact: true }).focus()
+    await page.keyboard.press('Enter')
+
+    await expect(page).toHaveURL('/about')
+    await expect(menu).toBeHidden()
+    await expect(page.locator('#content')).toBeFocused()
+  })
+
+  test('choosing the current page from the menu returns focus to the menu button', async ({ page }) => {
+    await page.goto('/about')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('navigation', { name: 'Primary' })
+    await menu.getByRole('link', { name: 'About Us', exact: true }).focus()
+    await page.keyboard.press('Enter')
+
+    await expect(menu).toBeHidden()
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+  })
+
+  test('menu closes when Back changes the route', async ({ page }) => {
+    // Reach /about client-side, so Back is a router navigation, not a fresh page load.
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('navigation', { name: 'Primary' })
+    await menu.getByRole('link', { name: 'About Us', exact: true }).click()
+    await expect(page).toHaveURL('/about')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    await expect(menu).toBeVisible()
+
+    await page.goBack()
+
+    await expect(page).toHaveURL('/')
+    await expect(menu).toBeHidden()
+  })
+
+  test('open menu stays within the viewport after rotating to landscape', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('navigation', { name: 'Primary' })
+    // Wait for the open spring to settle onto the viewport-relative cap.
+    await expect(menu).toHaveCSS('overflow-y', 'auto')
+
+    await page.setViewportSize({ width: 844, height: 390 })
+
+    await expect
+      .poll(() => menu.evaluate((el) => el.getBoundingClientRect().bottom))
+      .toBeLessThanOrEqual(390)
+    // The links cut off by the cap are still reachable by scrolling the menu.
+    expect(await menu.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
   })
 
   for (const link of siteRoutes) {

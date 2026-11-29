@@ -1,5 +1,5 @@
 import { createRootRoute, Link, Outlet, useRouterState } from '@tanstack/react-router'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Nav } from '../components/Nav'
 import { Footer } from '../components/Footer'
 import { PageIntro } from '../components/PageIntro'
@@ -19,6 +19,20 @@ function RootLayout() {
     document.title = documentTitle(pathname)
   }, [pathname])
 
+  // A client-side navigation keeps focus wherever it was, often on a nav link the
+  // closing menu just hid. Once the new page has rendered, hand focus to its
+  // content (the skip link's target), as a full page load would. Not on first
+  // load, and not on re-renders of the same page (StrictMode's double effect).
+  const resolvedPathname = useRouterState({ select: (state) => state.resolvedLocation?.pathname })
+  const content = useRef<HTMLDivElement>(null)
+  const focusedPathname = useRef(resolvedPathname)
+  useEffect(() => {
+    if (resolvedPathname === focusedPathname.current) return
+    const isFirstResolve = focusedPathname.current === undefined
+    focusedPathname.current = resolvedPathname
+    if (!isFirstResolve) content.current?.focus({ preventScroll: true })
+  }, [resolvedPathname])
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* First in tab order: lets keyboard users jump past the nine-link nav. */}
@@ -29,7 +43,7 @@ function RootLayout() {
         Skip to main content
       </a>
       <Nav />
-      <div id="content" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">
+      <div ref={content} id="content" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">
         <Outlet />
       </div>
       <Footer />
