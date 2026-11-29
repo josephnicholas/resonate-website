@@ -20,22 +20,15 @@ const dist = 'dist'
 const index = join(dist, 'index.html')
 
 const pagePaths = siteRoutes.map((route) => route.path).filter((path) => path !== '/')
-const directories = new Set(pagePaths.flatMap((path) => ancestors(path)))
 
 const targets = ['404.html']
 for (const path of pagePaths) {
   targets.push(`${path.slice(1)}.html`)
-  if (directories.has(path)) targets.push(`${path.slice(1)}/index.html`)
+  if (pagePaths.some((other) => other.startsWith(`${path}/`))) targets.push(`${path.slice(1)}/index.html`)
 }
 
 for (const target of targets) {
   const file = join(dist, target)
   mkdirSync(dirname(file), { recursive: true })
   copyFileSync(index, file)
-}
-
-/** `/services/group-therapy` → `['/services']`. */
-function ancestors(path) {
-  const segments = path.split('/').filter(Boolean)
-  return segments.slice(1).map((_, i) => `/${segments.slice(0, i + 1).join('/')}`)
 }
