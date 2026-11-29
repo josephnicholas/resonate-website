@@ -27,7 +27,7 @@ pnpm test:e2e      # run the Playwright suite (builds and serves the app itself 
 ```bash
 pnpm typecheck     # tsc project references, no emit
 pnpm lint          # ESLint
-pnpm build         # production build to dist/ (includes typecheck + 404.html SPA fallback)
+pnpm build         # production build to dist/ (includes typecheck + per-page HTML entry points and 404.html)
 pnpm preview       # serve the production build locally
 ```
 

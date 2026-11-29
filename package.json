@@ -6,7 +6,7 @@
   "packageManager": "pnpm@11.20.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/copy-404.mjs",
+    "build": "tsc -b && vite build && node scripts/write-entry-points.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b",

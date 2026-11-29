@@ -18,7 +18,7 @@ pnpm typecheck      # tsc project references
 pnpm lint           # ESLint (flat config, eslint.config.js — not oxlint)
 pnpm test           # Vitest + React Testing Library
 pnpm test:e2e       # Playwright — builds and serves the app itself, no dev server needed first
-pnpm build          # production build to dist/, includes typecheck + 404.html SPA fallback copy
+pnpm build          # production build to dist/, includes typecheck + per-page HTML entry points and 404.html
 ```
 
 Playwright serves a production build on port 4173 and, outside CI, reuses whatever is already listening there — stop a leftover `pnpm preview` before trusting an e2e result.

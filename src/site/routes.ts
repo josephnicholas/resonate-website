@@ -13,7 +13,8 @@ import { tempoTune } from './tempo-tune.ts'
  * `src/routes/` still defines what each path renders; a new page needs its
  * route file as well as its entry here.
  *
- * Kept free of React and asset imports so Playwright can read it directly.
+ * Kept free of React and asset imports so Playwright and the build script
+ * (`scripts/write-entry-points.mjs`) can read it directly.
  */
 
 export const SITE_NAME = 'Resonate Music Therapy Studio'
